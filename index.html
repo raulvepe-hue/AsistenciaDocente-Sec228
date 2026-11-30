@@ -406,6 +406,17 @@
       const select = document.getElementById("selectTeacher");
       const previousVal = select.value || "ALL";
       select.innerHTML = '<option value="ALL">Todos los docentes (Global)</option>';
+      function poblarSelectorDocentes() {
+  const select = document.getElementById("selectTeacher");
+  const previousVal = select.value || "ALL";
+  select.innerHTML = '<option value="ALL">Todos los docentes (Global)</option>';
+  docentes.sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es', { sensitivity: 'base' }));
+  docentes.forEach(d => {
+    const opt = document.createElement("option");
+    opt.value = d.id;
+    opt.textContent = d.nombre;
+    select.appendChild(opt);
+  });
       docentes.forEach(d => {
         const opt = document.createElement("option");
         opt.value = d.id;
